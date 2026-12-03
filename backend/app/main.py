@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.database.session import init_db
-from app.routes import auth, health, profile
+from app.routes import auth, health, history, profile, scan
 
 
 @asynccontextmanager
@@ -36,6 +36,8 @@ def create_app() -> FastAPI:
     application.include_router(health.router)
     application.include_router(auth.router)
     application.include_router(profile.router)
+    application.include_router(scan.router)
+    application.include_router(history.router)
     return application
 
 

@@ -25,7 +25,7 @@ def test_engine(tmp_path_factory):
         f"sqlite:///{db_file}",
         connect_args={"check_same_thread": False},
     )
-    from app.models import health_profile, user  # noqa: F401
+    from app.models import health_profile, scan_record, user  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
     yield engine

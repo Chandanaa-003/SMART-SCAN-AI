@@ -40,3 +40,8 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+    scan_records = relationship(
+        "ScanRecord",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
