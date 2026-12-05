@@ -1,4 +1,4 @@
-# 🥗 SmartScan AI
+SmartScan AI
 ### AI-Based Barcode Detection and Personalized Food Health Analysis System
 
 <p align="center">
