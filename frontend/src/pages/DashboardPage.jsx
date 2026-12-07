@@ -9,6 +9,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { extractApiError } from '../services/apiClient';
 import { getHealthProfile } from '../services/profileService';
 import { getScanHistory } from '../services/scanService';
 import CategoryBadge from '../components/analysis/CategoryBadge';
@@ -19,6 +20,8 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState(null);
   const [recentScans, setRecentScans] = useState([]);
   const [totalScans, setTotalScans] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -29,8 +32,12 @@ export default function DashboardPage() {
         setRecentScans(hist.items || []);
         setTotalScans(hist.total || 0);
       })
-      .catch(() => {
-        // Keep dashboard usable even if initial summary fetch fails
+      .catch((err) => {
+        if (!active) return;
+        setError(extractApiError(err, 'Unable to load dashboard summary from backend.'));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
@@ -89,6 +96,7 @@ export default function DashboardPage() {
       </section>
 
       {/* Summary Cards */}
+      {error && <div className="alert alert-error">{error}</div>}
       <section className="grid-3">
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -98,7 +106,7 @@ export default function DashboardPage() {
             <ScanBarcode size={18} color="var(--green-700)" />
           </div>
           <div style={{ fontSize: '1.8rem', fontWeight: 700, marginTop: '8px' }}>
-            {totalScans}
+            {loading ? '...' : totalScans}
           </div>
           <Link to="/history" style={{ fontSize: '0.84rem', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '6px' }}>
             View scan history <ArrowRight size={14} />

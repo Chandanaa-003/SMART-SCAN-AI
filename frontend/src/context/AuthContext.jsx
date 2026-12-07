@@ -35,6 +35,12 @@ export function AuthProvider({ children }) {
     loadSession();
   }, [loadSession]);
 
+  useEffect(() => {
+    const handleUnauthorized = () => setUser(null);
+    window.addEventListener('smartscan:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('smartscan:unauthorized', handleUnauthorized);
+  }, []);
+
   const login = async (credentials) => {
     const data = await loginUser(credentials);
     setUser(data.user);

@@ -62,8 +62,12 @@ export default function BarcodeScanner({ onBarcodeDetected, loading }) {
 
   const handleManualSubmit = (e) => {
     e.preventDefault();
+    setCameraError('');
     const trimmed = manualCode.trim();
-    if (!trimmed) return;
+    if (!/^\d{8,14}$/.test(trimmed)) {
+      setCameraError('Please enter a valid 8 to 14 digit numeric barcode.');
+      return;
+    }
     onBarcodeDetected(trimmed);
   };
 

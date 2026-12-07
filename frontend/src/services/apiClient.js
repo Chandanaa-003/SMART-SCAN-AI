@@ -18,6 +18,19 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error?.response?.status;
+    const url = error?.config?.url || '';
+    if (status === 401 && !url.includes('/api/auth/login') && !url.includes('/api/auth/register')) {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      window.dispatchEvent(new Event('smartscan:unauthorized'));
+    }
+    return Promise.reject(error);
+  }
+);
+
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
 }
